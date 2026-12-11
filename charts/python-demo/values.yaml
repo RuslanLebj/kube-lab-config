@@ -1,0 +1,10 @@
+replicas: 1
+
+image:
+  repository: docker.io/library/python
+  tag: "3.13-slim"
+
+containerPort: 8000
+
+service:
+  port: 80

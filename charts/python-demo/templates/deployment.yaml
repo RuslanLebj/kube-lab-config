@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name | quote }}
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Release.Name | quote }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name | quote }}
+    spec:
+      containers:
+        - name: python
+          image: {{ printf "%s:%s" .Values.image.repository .Values.image.tag | quote }}
+          command: ["python", "-m", "http.server"]
+          args:
+            - {{ .Values.containerPort | toString | quote }}
+            - "--bind"
+            - "0.0.0.0"
+            - "--directory"
+            - "/tmp"
+          ports:
+            - containerPort: {{ .Values.containerPort }}
